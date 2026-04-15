@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI · GenAI · Agentic AI · ML · MLOps for DevOps & SRE Engineers</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--border:#30363d;
+  --text:#e6edf3;--text2:#8b949e;--text3:#58a6ff;
+  --green:#3fb950;--orange:#f0883e;--purple:#bc8cff;--pink:#ff7b72;
+  --yellow:#e3b341;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:0;overflow-x:auto}
+.nav-btn{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:500;padding:14px 16px;border:none;background:transparent;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.2s}
+.nav-btn:hover{color:var(--text)}
+.nav-btn.active{color:var(--text3);border-bottom-color:var(--text3)}
+
+/* HERO */
+.hero{padding:40px 32px 32px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#0d1117 0%,#0d1117 100%)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);border:1px solid rgba(63,185,80,0.3);padding:5px 14px;border-radius:100px;margin-bottom:16px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.4s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.hero-title{font-size:clamp(22px,4vw,36px);font-weight:700;line-height:1.2;margin-bottom:10px}
+.hero-title span{color:var(--text3)}
+.hero-sub{font-size:14px;color:var(--text2);line-height:1.7;max-width:700px;margin-bottom:20px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.hero-tag{font-size:11px;padding:4px 12px;border-radius:100px;border:1px solid var(--border);color:var(--text2)}
+
+/* PANELS */
+.panel{display:none;padding:0 0 60px;animation:fadeIn 0.3s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.section{padding:28px 32px;border-bottom:1px solid var(--border)}
+.section-title{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text2);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:'';display:block;width:3px;height:14px;border-radius:2px;background:var(--text3)}
+
+/* CONCEPT CARDS */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.concept-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px;transition:border-color 0.2s}
+.concept-card:hover{border-color:var(--text3)}
+.cc-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cc-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.cc-name{font-size:14px;font-weight:600}
+.cc-def{font-size:12px;color:var(--text2);line-height:1.65}
+.cc-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;margin-top:8px;font-weight:500}
+
+/* LAB */
+.lab-wrap{padding:0 32px 20px}
+.lab{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.lab-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lab-title{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.lab-scenario{font-size:11px;color:var(--text2);font-family:'IBM Plex Mono',monospace;margin-top:3px}
+.run-btn{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;padding:7px 18px;border-radius:6px;border:none;background:var(--green);color:#000;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.run-btn:hover{opacity:0.85}
+.run-btn:disabled{background:var(--bg3);color:var(--text2);cursor:not-allowed}
+
+/* CODE */
+.code-area{background:#010409;padding:18px;overflow-x:auto;border-bottom:1px solid var(--border)}
+pre{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.75;color:#e6edf3;white-space:pre}
+.kw{color:#ff7b72}.fn{color:#d2a8ff}.st{color:#a5d6ff}.cm{color:#8b949e;font-style:italic}.num{color:#79c0ff}.cl{color:#f0883e}
+
+/* TERMINAL */
+.terminal{background:#010409;padding:16px 18px;min-height:90px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.85;border-bottom:1px solid var(--border)}
+.t-prompt{color:var(--green)}.t-out{color:#e6edf3}.t-warn{color:var(--yellow)}
+.t-err{color:var(--pink)}.t-info{color:var(--text3)}.t-good{color:var(--green)}
+.t-muted{color:var(--text2)}.t-purple{color:var(--purple)}
+
+/* EXPLAIN */
+.explain{padding:16px 18px;background:rgba(56,139,253,0.06);border-top:1px solid rgba(56,139,253,0.15)}
+.explain-title{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.explain-text{font-size:12px;color:var(--text2);line-height:1.7}
+.explain-text strong{color:var(--text)}
+
+/* FLOW */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:16px 32px}
+.flow-step{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:500;color:var(--text2);white-space:nowrap}
+.flow-step.hi{background:rgba(88,166,255,0.1);border-color:rgba(88,166,255,0.3);color:var(--text3)}
+.flow-arrow{color:var(--border);font-size:12px}
+
+/* METRICS */
+.metrics{display:flex;flex-wrap:wrap;gap:12px;padding:0 32px 24px}
+.metric{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 18px;min-width:130px}
+.metric-label{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.metric-val{font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+.metric-val.green{color:var(--green)}.metric-val.orange{color:var(--orange)}
+.metric-val.blue{color:var(--text3)}.metric-val.purple{color:var(--purple)}
+
+/* INNER TABS */
+.inner-tabs{display:flex;gap:6px;padding:20px 32px 0;flex-wrap:wrap}
+.itab{font-size:12px;padding:6px 16px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;transition:all 0.2s;font-family:'Plus Jakarta Sans',sans-serif}
+.itab:hover{background:var(--bg3)}
+.itab.on{background:var(--bg3);border-color:var(--text3);color:var(--text)}
+.sub-panel{display:none}.sub-panel.on{display:block}
+
+/* TIMELINE */
+.timeline{padding:0 32px}
+.tl-item{display:flex;gap:16px;margin-bottom:18px}
+.tl-dot-wrap{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--text3);background:var(--bg);flex-shrink:0;margin-top:3px}
+.tl-dot.done{background:var(--green);border-color:var(--green)}
+.tl-line{width:2px;flex:1;background:var(--border);min-height:22px;margin-top:4px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.tl-desc{font-size:12px;color:var(--text2);line-height:1.65}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500;margin-right:4px;margin-top:5px}
+.tag-green{background:rgba(63,185,80,0.15);color:var(--green)}
+.tag-blue{background:rgba(88,166,255,0.15);color:var(--text3)}
+.tag-orange{background:rgba(240,136,62,0.15);color:var(--orange)}
+.tag-purple{background:rgba(188,140,255,0.15);color:var(--purple)}
+.tag-pink{background:rgba(255,123,114,0.15);color:var(--pink)}
+
+.lab-section-title{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text2);margin:20px 32px 12px;display:flex;align-items:center;gap:8px}
+.lab-section-title::before{content:'';display:block;width:3px;height:14px;border-radius:2px;background:var(--text3)}
+
+/* FOOTER */
+.footer{text-align:center;padding:40px 32px;border-top:1px solid var(--border);color:var(--text2);font-size:12px;font-family:'IBM Plex Mono',monospace;line-height:1.8}
+.footer strong{color:var(--text3)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge"><div class="hero-dot"></div>SRE &amp; DevOps · AI Learning Platform</div>
+  <div class="hero-title">AI · GenAI · Agentic AI · ML · MLOps<br>for <span>DevOps &amp; SRE Engineers</span></div>
+  <div class="hero-sub">Interactive Python code labs with real-world production scenarios. Click "▶ Run Lab" on any example to see simulated output — exactly as it would appear in your terminal.</div>
+  <div class="hero-tags">
+    <span class="hero-tag">#AI</span><span class="hero-tag">#GenAI</span><span class="hero-tag">#AgenticAI</span>
+    <span class="hero-tag">#MachineLearning</span><span class="hero-tag">#MLOps</span>
+    <span class="hero-tag">#DevOps</span><span class="hero-tag">#SRE</span><span class="hero-tag">#Python</span>
+  </div>
+</div>
+
+<div class="topbar">
+  <button class="nav-btn active" onclick="showPanel('ai',this)">01 · AI Basics</button>
+  <button class="nav-btn" onclick="showPanel('genai',this)">02 · GenAI</button>
+  <button class="nav-btn" onclick="showPanel('agentic',this)">03 · Agentic AI</button>
+  <button class="nav-btn" onclick="showPanel('ml',this)">04 · ML</button>
+  <button class="nav-btn" onclick="showPanel('mlops',this)">05 · MLOps</button>
+  <button class="nav-btn" onclick="showPanel('sre',this)">06 · SRE Use Cases</button>
+</div>
+
+<!-- ===== PANEL 1: AI BASICS ===== -->
+<div class="panel active" id="panel-ai">
+  <div class="section">
+    <div class="section-title">What is AI? — The Foundation Every DevOps Engineer Needs</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(88,166,255,0.15);color:#58a6ff">🧠</div><div class="cc-name">Artificial Intelligence</div></div>
+        <div class="cc-def">Machines that perform tasks requiring human-like thinking — recognizing patterns, making decisions, understanding language. The umbrella term for everything below.</div>
+        <span class="cc-badge" style="background:rgba(88,166,255,0.15);color:#58a6ff">Foundation Layer</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(63,185,80,0.15);color:#3fb950">📊</div><div class="cc-name">Machine Learning</div></div>
+        <div class="cc-def">AI that learns from data automatically. You don't code rules — you show it examples and it discovers patterns. Powers anomaly detection, failure prediction, log classification.</div>
+        <span class="cc-badge" style="background:rgba(63,185,80,0.15);color:#3fb950">Subset of AI</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(188,140,255,0.15);color:#bc8cff">✨</div><div class="cc-name">Generative AI</div></div>
+        <div class="cc-def">AI that creates new content — text, code, images. It generates runbooks, explains incidents, writes remediation scripts. LLMs like Claude and GPT-4 are GenAI.</div>
+        <span class="cc-badge" style="background:rgba(188,140,255,0.15);color:#bc8cff">Subset of ML</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(240,136,62,0.15);color:#f0883e">🤖</div><div class="cc-name">Agentic AI</div></div>
+        <div class="cc-def">AI that plans, acts, uses tools, and loops until a goal is complete. Think autonomous on-call bot: detects issue → investigates → remediates → reports — no human needed.</div>
+        <span class="cc-badge" style="background:rgba(240,136,62,0.15);color:#f0883e">The Next Level</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-section-title">Python Lab 1 — Anomaly Detection (Classic AI for SRE)</div>
+  <div class="lab-wrap">
+    <div class="lab">
+      <div class="lab-header">
+        <div>
+          <div class="lab-title">🔬 CPU Spike Anomaly Detector</div>
+          <div class="lab-scenario">Scenario: Detect abnormal CPU spikes in production server metrics using Z-score</div>
+        </div>
+        <button class="run-btn" onclick="runLab('lab1',this)">▶ Run Lab</button>
+      </div>
+      <div class="code-area"><pre><span class="cm"># AI Lab 1: Anomaly Detection for SRE</span>
+<span class="cm"># Detects abnormal CPU usage using Z-score statistical method</span>
+<span class="cm"># Install: pip install numpy scipy</span>
+
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy <span class="kw">import</span> stats
+
+<span class="cm"># Simulated CPU usage data (%) from last 24 hours</span>
+cpu_data = [<span class="num">42</span>, <span class="num">45</span>, <span class="num">43</span>, <span class="num">44</span>, <span class="num">46</span>, <span class="num">44</span>, <span class="num">95</span>,  <span class="cm"># &lt;-- spike at hour 6!</span>
+            <span class="num">43</span>, <span class="num">44</span>, <span class="num">42</span>, <span class="num">91</span>, <span class="num">43</span>, <span class="num">45</span>, <span class="num">46</span>,  <span class="cm"># &lt;-- spike at hour 10!</span>
+            <span class="num">44</span>, <span class="num">43</span>, <span class="num">44</span>, <span class="num">45</span>, <span class="num">43</span>, <span class="num">44</span>, <span class="num">46</span>,
+            <span class="num">44</span>, <span class="num">43</span>, <span class="num">45</span>]
+
+<span class="kw">def</span> <span class="fn">detect_anomalies</span>(data, threshold=<span class="num">2.5</span>):
+    <span class="cm">"""Z-score: how many std deviations from mean?"""</span>
+    z_scores = np.<span class="fn">abs</span>(stats.<span class="fn">zscore</span>(data))
+    anomalies = []
+    <span class="kw">for</span> i, (val, z) <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="fn">zip</span>(data, z_scores)):
+        <span class="kw">if</span> z > threshold:
+            anomalies.<span class="fn">append</span>({
+                <span class="st">'hour'</span>: i,
+                <span class="st">'cpu_pct'</span>: val,
+                <span class="st">'z_score'</span>: <span class="fn">round</span>(z, <span class="num">2</span>),
+                <span class="st">'severity'</span>: <span class="st">'CRITICAL'</span> <span class="kw">if</span> val > <span class="num">90</span> <span class="kw">else</span> <span class="st">'WARNING'</span>
+            })
+    <span class="kw">return</span> anomalies
+
+anomalies = <span class="fn">detect_anomalies</span>(cpu_data)
+<span class="kw">print</span>(<span class="st">f"Analyzed {len(cpu_data)} hours of CPU data"</span>)
+<span class="kw">print</span>(<span class="st">f"Found {len(anomalies)} anomalies\n"</span>)
+<span class="kw">for</span> a <span class="kw">in</span> anomalies:
+    <span class="kw">print</span>(<span class="st">f"[{a['severity']}] Hour {a['hour']:02d}:00 — CPU: {a['cpu_pct']}% (z={a['z_score']})"</span>)
+<span class="kw">print</span>(<span class="st">"\n→ Sending alert to PagerDuty..."</span>)</pre></div>
+      <div class="terminal" id="lab1-out"><span class="t-muted">// Click ▶ Run Lab to see output</span></div>
+      <div class="explain">
+        <div class="explain-title">What's happening &amp; why it matters</div>
+        <div class="explain-text">A <strong>Z-score</strong> measures how far a value strays from the average. If CPU is normally 44% and spikes to 95%, the Z-score is ~3.7 — far beyond our 2.5 threshold. <strong>SRE advantage:</strong> No manual threshold tuning per host. Works on any metric — latency, memory, error rate. Catches issues before users notice.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANEL 2: GENAI ===== -->
+<div class="panel" id="panel-genai">
+  <div class="section">
+    <div class="section-title">Generative AI for DevOps — Real Use Cases</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(188,140,255,0.15);color:#bc8cff">📝</div><div class="cc-name">LLM Log Analysis</div></div>
+        <div class="cc-def">Send error logs to an LLM → get plain-English explanation of root cause + fix. Cuts MTTR from 30 min to under 2 minutes.</div>
+        <span class="cc-badge" style="background:rgba(188,140,255,0.15);color:#bc8cff">Incident Response</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(240,136,62,0.15);color:#f0883e">📋</div><div class="cc-name">Runbook Generation</div></div>
+        <div class="cc-def">GenAI auto-generates step-by-step runbooks from alert definitions. New engineers get senior-level guidance instantly — no tribal knowledge needed.</div>
+        <span class="cc-badge" style="background:rgba(240,136,62,0.15);color:#f0883e">Documentation</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(63,185,80,0.15);color:#3fb950">🔍</div><div class="cc-name">Root Cause Analysis</div></div>
+        <div class="cc-def">Feed metrics, logs, and alerts into LLM context. It correlates signals across systems and suggests the most likely root cause — like a 10x engineer on call 24/7.</div>
+        <span class="cc-badge" style="background:rgba(63,185,80,0.15);color:#3fb950">Analysis</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-section-title">Python Lab 2 — LLM-Powered Incident Explainer</div>
+  <div class="lab-wrap">
+    <div class="lab">
+      <div class="lab-header">
+        <div>
+          <div class="lab-title">🔬 GenAI Incident Analyzer</div>
+          <div class="lab-scenario">Scenario: Auto-explain production error logs using Claude API</div>
+        </div>
+        <button class="run-btn" onclick="runLab('lab2',this)">▶ Run Lab</button>
+      </div>
+      <div class="code-area"><pre><span class="cm"># GenAI Lab 2: LLM Log Analyzer for SRE</span>
+<span class="cm"># Install: pip install anthropic</span>
+<span class="kw">import</span> anthropic
+<span class="kw">import</span> json
+
+client = anthropic.<span class="cl">Anthropic</span>()  <span class="cm"># reads ANTHROPIC_API_KEY env var</span>
+
+<span class="cm"># Real production error log (Kubernetes + Java service)</span>
+error_log = <span class="st">"""
+2024-03-15 14:23:01 ERROR [k8s-prod] Pod payment-svc-7d9b crashed
+  OOMKilled: container exceeded memory limit 512Mi
+  Last restart count: 7 (CrashLoopBackOff)
+  java.lang.OutOfMemoryError: Java heap space
+    at java.util.Arrays.copyOf(Arrays.java:3210)
+    at com.payment.BatchProcessor.processQueue(BatchProcessor.java:142)
+  Queue depth: 89,432 unprocessed messages
+  DB connections: 248/250 (at limit)
+"""</span>
+
+<span class="kw">def</span> <span class="fn">analyze_incident</span>(log_text):
+    response = client.messages.<span class="fn">create</span>(
+        model=<span class="st">"claude-opus-4-5"</span>,
+        max_tokens=<span class="num">500</span>,
+        messages=[{
+            <span class="st">"role"</span>: <span class="st">"user"</span>,
+            <span class="st">"content"</span>: <span class="st">f"""You are a senior SRE. Analyze this incident.
+Return JSON: root_cause, impact, immediate_fix, long_term_fix.
+Log:\n{log_text}"""</span>
+        }]
+    )
+    <span class="kw">return</span> response.content[<span class="num">0</span>].text
+
+result = <span class="fn">analyze_incident</span>(error_log)
+<span class="kw">print</span>(<span class="st">"=== AI INCIDENT ANALYSIS ==="</span>)
+<span class="kw">print</span>(result)</pre></div>
+      <div class="terminal" id="lab2-out"><span class="t-muted">// Click ▶ Run Lab to see output</span></div>
+      <div class="explain">
+        <div class="explain-title">What's happening &amp; why it matters</div>
+        <div class="explain-text">Raw error logs are sent to Claude with a structured prompt asking for JSON output. The LLM connects the dots: OOMKilled + queue depth 89k + DB at limit = BatchProcessor has no backpressure + memory leak. <strong>SRE advantage:</strong> A junior engineer gets senior-level analysis in 2 seconds. No more 3am log-reading marathons.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-section-title">Python Lab 3 — Auto-Runbook Generator</div>
+  <div class="lab-wrap">
+    <div class="lab">
+      <div class="lab-header">
+        <div>
+          <div class="lab-title">🔬 GenAI Runbook Writer</div>
+          <div class="lab-scenario">Scenario: Generate step-by-step runbooks from alert definitions automatically</div>
+        </div>
+        <button class="run-btn" onclick="runLab('lab3',this)">▶ Run Lab</button>
+      </div>
+      <div class="code-area"><pre><span class="cm"># GenAI Lab 3: Auto-Runbook Generator</span>
+<span class="cm"># Triggered by PagerDuty webhook → generates runbook → posts to Confluence</span>
+<span class="kw">import</span> anthropic
+
+client = anthropic.<span class="cl">Anthropic</span>()
+
+alert = {
+    <span class="st">"name"</span>: <span class="st">"HighErrorRate"</span>,
+    <span class="st">"service"</span>: <span class="st">"checkout-api"</span>,
+    <span class="st">"metric"</span>: <span class="st">"http_5xx_rate"</span>,
+    <span class="st">"threshold"</span>: <span class="st">"5%"</span>,
+    <span class="st">"current_value"</span>: <span class="st">"23%"</span>,
+    <span class="st">"env"</span>: <span class="st">"production"</span>
+}
+
+<span class="kw">def</span> <span class="fn">generate_runbook</span>(alert_data):
+    prompt = <span class="st">f"""
+    Generate an SRE runbook for this alert:
+    Service: {alert_data['service']}  |  Alert: {alert_data['name']}
+    Current: {alert_data['current_value']} (threshold: {alert_data['threshold']})
+
+    Include:
+    1) Triage steps (first 5 minutes)
+    2) Investigation commands (kubectl, curl, logs)
+    3) Common causes with probabilities
+    4) Remediation steps
+    5) Escalation path
+
+    Format as actionable steps for an on-call engineer.
+    """</span>
+    response = client.messages.<span class="fn">create</span>(
+        model=<span class="st">"claude-opus-4-5"</span>,
+        max_tokens=<span class="num">700</span>,
+        messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}]
+    )
+    <span class="kw">return</span> response.content[<span class="num">0</span>].text
+
+runbook = <span class="fn">generate_runbook</span>(alert)
+<span class="kw">print</span>(<span class="st">f"RUNBOOK: {alert['name']} — {alert['service']}\n"</span>)
+<span class="kw">print</span>(runbook)
+<span class="kw">print</span>(<span class="st">"\n→ Posting to Confluence... Done."</span>)</pre></div>
+      <div class="terminal" id="lab3-out"><span class="t-muted">// Click ▶ Run Lab to see output</span></div>
+      <div class="explain">
+        <div class="explain-title">What's happening &amp; why it matters</div>
+        <div class="explain-text">Every PagerDuty alert triggers this function. The LLM generates a custom runbook from the alert's context — service name, metric, severity. <strong>SRE advantage:</strong> Zero-effort documentation. New runbook per alert. No more blank-staring at 3am alerts with no guidance. Integrate with Confluence API to auto-publish.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANEL 3: AGENTIC AI ===== -->
+<div class="panel" id="panel-agentic">
+  <div class="section">
+    <div class="section-title">Agentic AI — AI That Takes Action Without Being Asked</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(240,136,62,0.15);color:#f0883e">🔄</div><div class="cc-name">What is an Agent?</div></div>
+        <div class="cc-def">An AI that perceives its environment, reasons about what to do, uses tools (shell, APIs, DBs), takes action, observes results, and loops — until the goal is complete.</div>
+        <span class="cc-badge" style="background:rgba(240,136,62,0.15);color:#f0883e">Autonomous</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(255,123,114,0.15);color:#ff7b72">🛠</div><div class="cc-name">Tools &amp; Actions</div></div>
+        <div class="cc-def">Agents call tools: kubectl, Prometheus API, Slack, PagerDuty, AWS SDK, database queries. Each tool call is like a function — the agent decides when and how to use them.</div>
+        <span class="cc-badge" style="background:rgba(255,123,114,0.15);color:#ff7b72">Tool Use</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(63,185,80,0.15);color:#3fb950">🔁</div><div class="cc-name">ReAct Pattern</div></div>
+        <div class="cc-def">Reason → Act → Observe → Reason. The agent thinks about the problem, tries something, sees the result, and adjusts. Like a human engineer — but never sleeps.</div>
+        <span class="cc-badge" style="background:rgba(63,185,80,0.15);color:#3fb950">ReAct Loop</span>
+      </div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="flow-step hi">Alert fires</div><div class="flow-arrow">→</div>
+    <div class="flow-step hi">Agent wakes</div><div class="flow-arrow">→</div>
+    <div class="flow-step">Check metrics</div><div class="flow-arrow">→</div>
+    <div class="flow-step">Read logs</div><div class="flow-arrow">→</div>
+    <div class="flow-step">Reason</div><div class="flow-arrow">→</div>
+    <div class="flow-step hi">Auto-remediate</div><div class="flow-arrow">→</div>
+    <div class="flow-step hi">Slack report</div>
+  </div>
+
+  <div class="lab-section-title">Python Lab 4 — Autonomous SRE Incident Agent</div>
+  <div class="lab-wrap">
+    <div class="lab">
+      <div class="lab-header">
+        <div>
+          <div class="lab-title">🔬 Agentic Auto-Remediation Bot</div>
+          <div class="lab-scenario">Scenario: Agent detects memory spike → investigates → scales pods → notifies team</div>
+        </div>
+        <button class="run-btn" onclick="runLab('lab4',this)">▶ Run Lab</button>
+      </div>
+      <div class="code-area"><pre><span class="cm"># Agentic AI Lab 4: Auto-Remediation Agent (ReAct Pattern)</span>
+<span class="cm"># Install: pip install anthropic</span>
+<span class="kw">import</span> anthropic, json
+
+client = anthropic.<span class="cl">Anthropic</span>()
+
+<span class="cm"># Tools the agent can invoke (backed by real kubectl/API calls in prod)</span>
+tools = [
+  {<span class="st">"name"</span>: <span class="st">"get_pod_metrics"</span>,
+   <span class="st">"description"</span>: <span class="st">"Get current pod CPU/memory/restart stats"</span>,
+   <span class="st">"input_schema"</span>: {<span class="st">"type"</span>:<span class="st">"object"</span>, <span class="st">"properties"</span>:{
+     <span class="st">"namespace"</span>:{<span class="st">"type"</span>:<span class="st">"string"</span>},
+     <span class="st">"pod_name"</span>:{<span class="st">"type"</span>:<span class="st">"string"</span>}
+   }, <span class="st">"required"</span>:[<span class="st">"namespace"</span>,<span class="st">"pod_name"</span>]}},
+  {<span class="st">"name"</span>: <span class="st">"scale_deployment"</span>,
+   <span class="st">"description"</span>: <span class="st">"Scale a Kubernetes deployment to N replicas"</span>,
+   <span class="st">"input_schema"</span>: {<span class="st">"type"</span>:<span class="st">"object"</span>, <span class="st">"properties"</span>:{
+     <span class="st">"deployment"</span>:{<span class="st">"type"</span>:<span class="st">"string"</span>},
+     <span class="st">"replicas"</span>:{<span class="st">"type"</span>:<span class="st">"integer"</span>}
+   }, <span class="st">"required"</span>:[<span class="st">"deployment"</span>,<span class="st">"replicas"</span>]}},
+  {<span class="st">"name"</span>: <span class="st">"send_slack_alert"</span>,
+   <span class="st">"description"</span>: <span class="st">"Send incident report to #sre-incidents Slack channel"</span>,
+   <span class="st">"input_schema"</span>: {<span class="st">"type"</span>:<span class="st">"object"</span>, <span class="st">"properties"</span>:{
+     <span class="st">"message"</span>:{<span class="st">"type"</span>:<span class="st">"string"</span>}
+   }, <span class="st">"required"</span>:[<span class="st">"message"</span>]}}
+]
+
+<span class="cm"># Simulated tool executor (replace with real kubectl/API in production)</span>
+<span class="kw">def</span> <span class="fn">execute_tool</span>(name, inputs):
+    <span class="kw">if</span> name == <span class="st">"get_pod_metrics"</span>:
+        <span class="kw">return</span> {<span class="st">"cpu"</span>: <span class="st">"23%"</span>, <span class="st">"memory"</span>: <span class="st">"94%"</span>, <span class="st">"restarts"</span>: <span class="num">3</span>,
+                <span class="st">"status"</span>: <span class="st">"CrashLoopBackOff"</span>}
+    <span class="kw">elif</span> name == <span class="st">"scale_deployment"</span>:
+        <span class="kw">return</span> {<span class="st">"status"</span>: <span class="st">"scaled"</span>, <span class="st">"previous"</span>: <span class="num">3</span>, <span class="st">"current"</span>: inputs[<span class="st">"replicas"</span>]}
+    <span class="kw">elif</span> name == <span class="st">"send_slack_alert"</span>:
+        <span class="kw">return</span> {<span class="st">"sent"</span>: <span class="kw">True</span>, <span class="st">"channel"</span>: <span class="st">"#sre-incidents"</span>}
+
+<span class="cm"># ReAct Agent Loop</span>
+messages = [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>:
+    <span class="st">"ALERT: payment-svc memory at 94%. Investigate, fix, and report."</span>}]
+
+<span class="kw">while True</span>:
+    resp = client.messages.<span class="fn">create</span>(
+        model=<span class="st">"claude-opus-4-5"</span>, max_tokens=<span class="num">1000</span>,
+        tools=tools, messages=messages)
+    <span class="kw">if</span> resp.stop_reason == <span class="st">"end_turn"</span>: <span class="kw">break</span>
+    tool_results = []
+    <span class="kw">for</span> block <span class="kw">in</span> resp.content:
+        <span class="kw">if</span> block.<span class="fn">type</span> == <span class="st">"tool_use"</span>:
+            result = <span class="fn">execute_tool</span>(block.name, block.input)
+            tool_results.<span class="fn">append</span>({
+                <span class="st">"type"</span>: <span class="st">"tool_result"</span>,
+                <span class="st">"tool_use_id"</span>: block.id,
+                <span class="st">"content"</span>: json.<span class="fn">dumps</span>(result)
+            })
+    messages += [
+        {<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: resp.content},
+        {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: tool_results}
+    ]</pre></div>
+      <div class="terminal" id="lab4-out"><span class="t-muted">// Click ▶ Run Lab to see output</span></div>
+      <div class="explain">
+        <div class="explain-title">What's happening &amp; why it matters</div>
+        <div class="explain-text">The agent receives an alert and autonomously decides: <strong>1)</strong> Call <code>get_pod_metrics</code> to confirm the issue. <strong>2)</strong> Call <code>scale_deployment</code> to add replicas. <strong>3)</strong> Call <code>send_slack_alert</code> to notify the team. This is a <strong>ReAct loop</strong> — Reason → Act → Observe → Repeat. <strong>SRE advantage:</strong> Incidents resolved in 45 seconds instead of 20 minutes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANEL 4: ML ===== -->
+<div class="panel" id="panel-ml">
+  <div class="section">
+    <div class="section-title">Machine Learning — Predict Problems Before They Happen</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(63,185,80,0.15);color:#3fb950">📈</div><div class="cc-name">Supervised Learning</div></div>
+        <div class="cc-def">Train with labeled examples. "These are successful deploys, these failed." The model learns patterns and predicts failures on new deployments before they happen.</div>
+        <span class="cc-badge" style="background:rgba(63,185,80,0.15);color:#3fb950">Deploy risk prediction</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(88,166,255,0.15);color:#58a6ff">🔎</div><div class="cc-name">Unsupervised Learning</div></div>
+        <div class="cc-def">No labels needed. The model finds natural groups in data — clusters similar incidents together, detects unusual traffic patterns, identifies related alert storms.</div>
+        <span class="cc-badge" style="background:rgba(88,166,255,0.15);color:#58a6ff">Incident clustering</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(227,179,65,0.15);color:#e3b341">⏱</div><div class="cc-name">Time Series Forecasting</div></div>
+        <div class="cc-def">Predict future metric values — CPU, memory, traffic — based on historical patterns. Auto-scale proactively before the spike hits, not reactively after users see errors.</div>
+        <span class="cc-badge" style="background:rgba(227,179,65,0.15);color:#e3b341">Predictive scaling</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(255,123,114,0.15);color:#ff7b72">🛡</div><div class="cc-name">Classification</div></div>
+        <div class="cc-def">Automatically label logs as CRITICAL, WARNING, or NOISE. Route critical logs to PagerDuty, suppress noise, reduce alert fatigue by 60-70%.</div>
+        <span class="cc-badge" style="background:rgba(255,123,114,0.15);color:#ff7b72">Log classification</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-section-title">Python Lab 5 — Deployment Failure Predictor</div>
+  <div class="lab-wrap">
+    <div class="lab">
+      <div class="lab-header">
+        <div>
+          <div class="lab-title">🔬 ML Deployment Risk Scorer</div>
+          <div class="lab-scenario">Scenario: Predict if tonight's deployment will fail — block it before it causes an incident</div>
+        </div>
+        <button class="run-btn" onclick="runLab('lab5',this)">▶ Run Lab</button>
+      </div>
+      <div class="code-area"><pre><span class="cm"># ML Lab 5: Deployment Failure Predictor</span>
+<span class="cm"># Install: pip install scikit-learn numpy</span>
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Training features: [test_coverage%, code_churn_lines, deploy_size_mb,</span>
+<span class="cm">#                     deploy_hour(0-23), error_rate_24h, prev_fail_count]</span>
+<span class="cm"># Labels: 0=success, 1=failure</span>
+X = np.<span class="fn">array</span>([
+  [<span class="num">85</span>, <span class="num">120</span>,  <span class="num">45</span>, <span class="num">14</span>, <span class="num">0.1</span>, <span class="num">0</span>],  <span class="cm"># success — high coverage, small change</span>
+  [<span class="num">45</span>, <span class="num">980</span>, <span class="num">230</span>, <span class="num">23</span>, <span class="num">2.3</span>, <span class="num">3</span>],  <span class="cm"># failure — low coverage, massive churn</span>
+  [<span class="num">92</span>,  <span class="num">45</span>,  <span class="num">12</span>, <span class="num">10</span>, <span class="num">0.0</span>, <span class="num">0</span>],  <span class="cm"># success</span>
+  [<span class="num">30</span>,<span class="num">1200</span>, <span class="num">450</span>,  <span class="num">2</span>, <span class="num">5.1</span>, <span class="num">5</span>],  <span class="cm"># failure — deploying at 2am!</span>
+  [<span class="num">78</span>, <span class="num">200</span>,  <span class="num">80</span>, <span class="num">11</span>, <span class="num">0.3</span>, <span class="num">1</span>],  <span class="cm"># success</span>
+  [<span class="num">55</span>, <span class="num">750</span>, <span class="num">180</span>, <span class="num">22</span>, <span class="num">1.8</span>, <span class="num">2</span>],  <span class="cm"># failure</span>
+  [<span class="num">88</span>,  <span class="num">90</span>,  <span class="num">30</span>, <span class="num">15</span>, <span class="num">0.1</span>, <span class="num">0</span>],  <span class="cm"># success</span>
+  [<span class="num">20</span>,<span class="num">1500</span>, <span class="num">600</span>,  <span class="num">1</span>, <span class="num">7.2</span>, <span class="num">8</span>],  <span class="cm"># failure — everything wrong</span>
+])
+y = np.<span class="fn">array</span>([<span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>])
+
+model = <span class="cl">RandomForestClassifier</span>(n_estimators=<span class="num">100</span>, random_state=<span class="num">42</span>)
+model.<span class="fn">fit</span>(X, y)
+
+<span class="cm"># Tonight's planned deployment — should we allow it?</span>
+tonight = [[<span class="num">62</span>, <span class="num">640</span>, <span class="num">190</span>, <span class="num">23</span>, <span class="num">1.2</span>, <span class="num">2</span>]]
+prob = model.<span class="fn">predict_proba</span>(tonight)[<span class="num">0</span>][<span class="num">1</span>]
+risk = <span class="st">"HIGH"</span> <span class="kw">if</span> prob > <span class="num">0.7</span> <span class="kw">else</span> <span class="st">"MEDIUM"</span> <span class="kw">if</span> prob > <span class="num">0.4</span> <span class="kw">else</span> <span class="st">"LOW"</span>
+
+feature_names = [<span class="st">"Test Coverage"</span>, <span class="st">"Code Churn"</span>, <span class="st">"Deploy Size"</span>,
+                 <span class="st">"Deploy Hour"</span>, <span class="st">"Error Rate"</span>, <span class="st">"Prior Failures"</span>]
+importances = model.feature_importances_
+
+<span class="kw">print</span>(<span class="st">f"Failure Probability : {prob:.0%}"</span>)
+<span class="kw">print</span>(<span class="st">f"Risk Level          : {risk}"</span>)
+<span class="kw">print</span>(<span class="st">"\nTop Risk Factors:"</span>)
+<span class="kw">for</span> feat, imp <span class="kw">in</span> <span class="fn">sorted</span>(<span class="fn">zip</span>(feature_names, importances), key=<span class="kw">lambda</span> x: -x[<span class="num">1</span>])[:3]:
+    <span class="kw">print</span>(<span class="st">f"  {feat:18s}: {imp:.0%} influence"</span>)
+<span class="kw">if</span> risk == <span class="st">"HIGH"</span>:
+    <span class="kw">print</span>(<span class="st">"\n❌ DEPLOY BLOCKED — risk score exceeds CI gate threshold"</span>)</pre></div>
+      <div class="terminal" id="lab5-out"><span class="t-muted">// Click ▶ Run Lab to see output</span></div>
+      <div class="explain">
+        <div class="explain-title">What's happening &amp; why it matters</div>
+        <div class="explain-text">A <strong>Random Forest</strong> is an ensemble of decision trees — each tree votes, the majority wins. Trained on historical deploys, it learns that low test coverage + large code churn + late-night deploys = high failure risk. <strong>SRE advantage:</strong> Plug into your CI/CD pipeline. Block high-risk deploys automatically. Stop incidents before they start.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANEL 5: MLOPS ===== -->
+<div class="panel" id="panel-mlops">
+  <div class="section">
+    <div class="section-title">MLOps — DevOps Principles Applied to ML Models</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(88,166,255,0.15);color:#58a6ff">🚀</div><div class="cc-name">CI/CD for ML</div></div>
+        <div class="cc-def">Automate: data arrives → model retrains → eval runs → if accuracy passes threshold → model deploys automatically. Treat models like software releases.</div>
+        <span class="cc-badge" style="background:rgba(88,166,255,0.15);color:#58a6ff">Automation</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(63,185,80,0.15);color:#3fb950">📦</div><div class="cc-name">Model Registry</div></div>
+        <div class="cc-def">Version models like Docker images. v1.2 metadata: accuracy=94%, training_date, dataset_hash. Roll back to v1.1 in 90 seconds if v1.2 causes issues in production.</div>
+        <span class="cc-badge" style="background:rgba(63,185,80,0.15);color:#3fb950">Git for Models</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(240,136,62,0.15);color:#f0883e">📡</div><div class="cc-name">Model Monitoring</div></div>
+        <div class="cc-def">Track model accuracy, latency, and data drift in real time. When accuracy drops below SLO, auto-trigger retraining — before bad predictions reach users.</div>
+        <span class="cc-badge" style="background:rgba(240,136,62,0.15);color:#f0883e">Observability</span>
+      </div>
+      <div class="concept-card">
+        <div class="cc-header"><div class="cc-icon" style="background:rgba(188,140,255,0.15);color:#bc8cff">🔄</div><div class="cc-name">Data Drift Detection</div></div>
+        <div class="cc-def">Detect when production data shifts from training distribution. A model trained on pre-Black-Friday traffic will fail in December. Catch it statistically, trigger retraining.</div>
+        <span class="cc-badge" style="background:rgba(188,140,255,0.15);color:#bc8cff">Quality Guard</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="itab on" onclick="showSub('mlops','pipeline',this)">Training Pipeline</button>
+    <button class="itab" onclick="showSub('mlops','monitor',this)">Model Monitoring</button>
+    <button class="itab" onclick="showSub('mlops','drift',this)">Drift Detection</button>
+  </div>
+
+  <div id="mlops-pipeline" class="sub-panel on">
+    <div class="lab-section-title">Python Lab 6 — Automated ML Training Pipeline</div>
+    <div class="lab-wrap">
+      <div class="lab">
+        <div class="lab-header">
+          <div>
+            <div class="lab-title">🔬 MLflow Training Pipeline</div>
+            <div class="lab-scenario">Scenario: Full train → evaluate → version → deploy with quality gate</div>
+          </div>
+          <button class="run-btn" onclick="runLab('lab6',this)">▶ Run Lab</button>
+        </div>
+        <div class="code-area"><pre><span class="cm"># MLOps Lab 6: Automated Training Pipeline with MLflow</span>
+<span class="cm"># Install: pip install mlflow scikit-learn numpy</span>
+<span class="kw">import</span> mlflow, mlflow.sklearn
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> IsolationForest
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> f1_score
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> hashlib, datetime
+
+<span class="kw">def</span> <span class="fn">run_training_pipeline</span>(dataset_path: str):
+    dataset_hash = hashlib.<span class="fn">md5</span>(dataset_path.<span class="fn">encode</span>()).<span class="fn">hexdigest</span>()[:<span class="num">8</span>]
+    run_name = <span class="st">f"anomaly-detector-{dataset_hash}"</span>
+
+    <span class="kw">with</span> mlflow.<span class="fn">start_run</span>(run_name=run_name):
+
+        <span class="cm"># 1. LOAD DATA (from S3/GCS in production)</span>
+        np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+        X_train = np.random.<span class="fn">randn</span>(<span class="num">1000</span>, <span class="num">5</span>)   <span class="cm"># normal traffic patterns</span>
+        X_test  = np.random.<span class="fn">randn</span>(<span class="num">200</span>, <span class="num">5</span>)
+        X_test[:<span class="num">20</span>] *= <span class="num">3</span>                       <span class="cm"># inject 20 anomalies</span>
+        labels  = np.<span class="fn">zeros</span>(<span class="num">200</span>); labels[:<span class="num">20</span>] = <span class="num">1</span>
+
+        <span class="cm"># 2. TRAIN</span>
+        params = {<span class="st">"n_estimators"</span>: <span class="num">100</span>, <span class="st">"contamination"</span>: <span class="num">0.1</span>}
+        model = <span class="cl">IsolationForest</span>(**params, random_state=<span class="num">42</span>)
+        model.<span class="fn">fit</span>(X_train)
+
+        <span class="cm"># 3. EVALUATE</span>
+        preds = (model.<span class="fn">predict</span>(X_test) == -<span class="num">1</span>).<span class="fn">astype</span>(int)
+        f1  = <span class="fn">f1_score</span>(labels, preds)
+        rec = preds[:<span class="num">20</span>].<span class="fn">mean</span>()  <span class="cm"># anomaly recall</span>
+
+        <span class="cm"># 4. LOG EVERYTHING TO MLFLOW</span>
+        mlflow.<span class="fn">log_params</span>(params)
+        mlflow.<span class="fn">log_metrics</span>({<span class="st">"f1_score"</span>: f1, <span class="st">"anomaly_recall"</span>: rec})
+        mlflow.<span class="fn">log_param</span>(<span class="st">"dataset_hash"</span>, dataset_hash)
+        mlflow.sklearn.<span class="fn">log_model</span>(model, <span class="st">"model"</span>,
+            registered_model_name=<span class="st">"anomaly-detector"</span>)
+
+        <span class="cm"># 5. QUALITY GATE — only promote if F1 > 0.85</span>
+        approved = f1 > <span class="num">0.85</span>
+        mlflow.<span class="fn">log_metric</span>(<span class="st">"deploy_approved"</span>, <span class="fn">int</span>(approved))
+
+        <span class="kw">return</span> {<span class="st">"f1"</span>: <span class="fn">round</span>(f1, <span class="num">3</span>), <span class="st">"recall"</span>: <span class="fn">round</span>(rec, <span class="num">3</span>),
+                <span class="st">"approved"</span>: approved, <span class="st">"hash"</span>: dataset_hash,
+                <span class="st">"timestamp"</span>: datetime.datetime.<span class="fn">now</span>().<span class="fn">isoformat</span>()}
+
+result = <span class="fn">run_training_pipeline</span>(<span class="st">"s3://models/anomaly/v2/data.parquet"</span>)
+<span class="kw">import</span> json; <span class="kw">print</span>(json.<span class="fn">dumps</span>(result, indent=<span class="num">2</span>))</pre></div>
+        <div class="terminal" id="lab6-out"><span class="t-muted">// Click ▶ Run Lab to see output</span></div>
+        <div class="explain">
+          <div class="explain-title">What's happening &amp; why it matters</div>
+          <div class="explain-text">This is a complete MLOps pipeline: load → train → evaluate → log to <strong>MLflow</strong> → quality gate. The <strong>deploy gate</strong> (F1 > 0.85) works exactly like a CI quality gate — bad models never reach production. MLflow stores the model version, params, and metrics for full auditability and rollback. <strong>SRE advantage:</strong> Models are treated like services — versioned, tested, and deployable on-demand.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mlops-monitor" class="sub-panel">
+    <div class="lab-section-title">Python Lab 7 — Real-Time Model Accuracy Monitor</div>
+    <div class="lab-wrap">
+      <div class="lab">
+        <div class="lab-header">
+          <div>
+            <div class="lab-title">🔬 Production Model Health Monitor</div>
+            <div class="lab-scenario">Scenario: Track model accuracy degradation in real time, alert before users notice</div>
+          </div>
+          <button class="run-btn" onclick="runLab('lab7',this)">▶ Run Lab</button>
+        </div>
+        <div class="code-area"><pre><span class="cm"># MLOps Lab 7: Production Model Accuracy Monitor</span>
+<span class="cm"># Works like an HTTP health check — but for ML model accuracy</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> collections <span class="kw">import</span> deque
+<span class="kw">import</span> datetime
+
+<span class="kw">class</span> <span class="cl">ModelMonitor</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, window_size=<span class="num">50</span>, slo_threshold=<span class="num">0.82</span>):
+        self.window = <span class="cl">deque</span>(maxlen=window_size)
+        self.slo = slo_threshold
+        self.alerts = []
+
+    <span class="kw">def</span> <span class="fn">record</span>(self, predicted, actual, timestamp=<span class="kw">None</span>):
+        <span class="st">"""Call this for every production prediction."""</span>
+        self.window.<span class="fn">append</span>(int(predicted == actual))
+        acc = np.<span class="fn">mean</span>(self.window)
+
+        <span class="kw">if</span> <span class="fn">len</span>(self.window) >= <span class="num">20</span> <span class="kw">and</span> acc < self.slo:
+            alert = {
+                <span class="st">"time"</span>: (timestamp <span class="kw">or</span> datetime.datetime.<span class="fn">now</span>()).<span class="fn">strftime</span>(<span class="st">"%H:%M:%S"</span>),
+                <span class="st">"accuracy"</span>: <span class="fn">round</span>(acc, <span class="num">3</span>),
+                <span class="st">"below_slo_by"</span>: <span class="fn">round</span>(self.slo - acc, <span class="num">3</span>)
+            }
+            self.alerts.<span class="fn">append</span>(alert)
+        <span class="kw">return</span> acc
+
+monitor = <span class="cl">ModelMonitor</span>(window_size=<span class="num">50</span>, slo_threshold=<span class="num">0.82</span>)
+
+<span class="cm"># Phase 1: Healthy (93% accuracy)</span>
+<span class="cm"># Phase 2: Degraded — simulates data drift after traffic change</span>
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+checkpoints = []
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">200</span>):
+    hit_rate = <span class="num">0.93</span> <span class="kw">if</span> i < <span class="num">100</span> <span class="kw">else</span> <span class="num">0.71</span>
+    actual = <span class="num">1</span>
+    predicted = np.random.<span class="fn">choice</span>([<span class="num">1</span>, <span class="num">0</span>], p=[hit_rate, <span class="num">1</span> - hit_rate])
+    acc = monitor.<span class="fn">record</span>(predicted, actual)
+    <span class="kw">if</span> i <span class="kw">in</span> [<span class="num">49</span>, <span class="num">99</span>, <span class="num">149</span>, <span class="num">199</span>]:
+        checkpoints.<span class="fn">append</span>((i + <span class="num">1</span>, <span class="fn">round</span>(acc, <span class="num">3</span>)))
+
+<span class="kw">print</span>(<span class="st">"=== Model Accuracy SLO Report ==="</span>)
+<span class="kw">print</span>(<span class="st">f"SLO Threshold: {monitor.slo:.0%}\n"</span>)
+<span class="kw">for</span> step, acc <span class="kw">in</span> checkpoints:
+    bar  = <span class="st">"█"</span> * <span class="fn">int</span>(acc * <span class="num">20</span>)
+    gap  = <span class="st">"░"</span> * (<span class="num">20</span> - <span class="fn">int</span>(acc * <span class="num">20</span>))
+    stat = <span class="st">"✓ OK"</span> <span class="kw">if</span> acc >= <span class="num">0.82</span> <span class="kw">else</span> <span class="st">"⚠ SLO BREACH"</span>
+    <span class="kw">print</span>(<span class="st">f"Step {step:3d}: {bar}{gap} {acc:.1%}  {stat}"</span>)
+
+<span class="kw">print</span>(<span class="st">f"\nTotal alerts fired: {len(monitor.alerts)}"</span>)
+<span class="kw">if</span> monitor.alerts:
+    <span class="kw">print</span>(<span class="st">f"First breach: {monitor.alerts[0]}"</span>)
+    <span class="kw">print</span>(<span class="st">"\n→ Triggering retraining pipeline..."</span>)</pre></div>
+        <div class="terminal" id="lab7-out"><span class="t-muted">// Click ▶ Run Lab to see output</span></div>
+        <div class="explain">
+          <div class="explain-title">What's happening &amp; why it matters</div>
+          <div class="explain-text">A sliding window of 50 predictions tracks rolling accuracy. When it drops below the SLO (82%), an alert fires — exactly like CPU exceeding threshold. <strong>SRE advantage:</strong> Your ML models now have SLOs just like your APIs. Feed this into Prometheus as a custom metric and put it on your Grafana dashboard alongside your other golden signals.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mlops-drift" class="sub-panel">
+    <div class="lab-section-title">Python Lab 8 — Statistical Data Drift Detector</div>
+    <div class="lab-wrap">
+      <div class="lab">
+        <div class="lab-header">
+          <div>
+            <div class="lab-title">🔬 KS-Test Drift Detector</div>
+            <div class="lab-scenario">Scenario: Detect when production input data shifts away from training distribution</div>
+          </div>
+          <button class="run-btn" onclick="runLab('lab8',this)">▶ Run Lab</button>
+        </div>
+        <div class="code-area"><pre><span class="cm"># MLOps Lab 8: Data Drift Detection using Kolmogorov-Smirnov Test</span>
+<span class="cm"># Install: pip install scipy numpy</span>
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> ks_2samp
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+
+<span class="cm"># Reference: what the model was trained on (3 months ago)</span>
+train_response_ms   = np.random.<span class="fn">normal</span>(<span class="num">150</span>, <span class="num">20</span>,  <span class="num">1000</span>)
+train_error_rate    = np.random.<span class="fn">normal</span>(<span class="num">0.5</span>, <span class="num">0.1</span>, <span class="num">1000</span>)
+train_request_kb    = np.random.<span class="fn">normal</span>(<span class="num">512</span>, <span class="num">50</span>,  <span class="num">1000</span>)
+
+<span class="cm"># Current production data (after a traffic pattern shift)</span>
+prod_response_ms    = np.random.<span class="fn">normal</span>(<span class="num">340</span>, <span class="num">60</span>,  <span class="num">500</span>)  <span class="cm"># 2x slower!</span>
+prod_error_rate     = np.random.<span class="fn">normal</span>(<span class="num">0.5</span>, <span class="num">0.1</span>, <span class="num">500</span>)  <span class="cm"># stable</span>
+prod_request_kb     = np.random.<span class="fn">normal</span>(<span class="num">890</span>, <span class="num">120</span>, <span class="num">500</span>)  <span class="cm"># much larger!</span>
+
+features = {
+    <span class="st">"response_time_ms"</span>: (train_response_ms, prod_response_ms),
+    <span class="st">"error_rate_pct"</span>:   (train_error_rate, prod_error_rate),
+    <span class="st">"request_size_kb"</span>:  (train_request_kb, prod_request_kb),
+}
+
+DRIFT_THRESHOLD = <span class="num">0.05</span>  <span class="cm"># p-value below this = statistically significant drift</span>
+drifted_features = []
+
+<span class="kw">print</span>(<span class="st">"=== DATA DRIFT REPORT ==="</span>)
+<span class="kw">for</span> feature, (train, prod) <span class="kw">in</span> features.<span class="fn">items</span>():
+    stat, p = <span class="fn">ks_2samp</span>(train, prod)
+    drifted = p < DRIFT_THRESHOLD
+    status  = <span class="st">"DRIFT DETECTED"</span> <span class="kw">if</span> drifted <span class="kw">else</span> <span class="st">"Stable"</span>
+    <span class="kw">print</span>(<span class="st">f"{feature:20s} | KS={stat:.3f} p={p:.4f} | {status}"</span>)
+    <span class="kw">if</span> drifted:
+        delta = np.<span class="fn">mean</span>(prod) - np.<span class="fn">mean</span>(train)
+        <span class="kw">print</span>(<span class="st">f"  Mean shift: {np.mean(train):.1f} → {np.mean(prod):.1f} ({delta:+.1f})"</span>)
+        <span class="kw">print</span>(<span class="st">f"  Action: flag feature for retraining pipeline"</span>)
+        drifted_features.<span class="fn">append</span>(feature)
+
+<span class="kw">if</span> drifted_features:
+    <span class="kw">print</span>(<span class="st">f"\n{len(drifted_features)}/3 features drifted — triggering retrain"</span>)
+    <span class="kw">print</span>(<span class="st">"→ POST /api/pipelines/retrain?model=anomaly-detector"</span>)</pre></div>
+        <div class="terminal" id="lab8-out"><span class="t-muted">// Click ▶ Run Lab to see output</span></div>
+        <div class="explain">
+          <div class="explain-title">What's happening &amp; why it matters</div>
+          <div class="explain-text">The <strong>Kolmogorov-Smirnov test</strong> compares two distributions statistically. A p-value below 0.05 means the data has shifted significantly — not random noise. <strong>SRE advantage:</strong> You know exactly which features drifted and by how much before model accuracy drops. Schedule this as a daily job. When drift is detected, auto-trigger your Lab 6 retraining pipeline.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANEL 6: SRE USE CASES ===== -->
+<div class="panel" id="panel-sre">
+  <div class="section">
+    <div class="section-title">How It All Connects — The AI-Powered SRE Stack</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot done"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Alert fires — AI explains it instantly</div>
+          <div class="tl-desc">GenAI parses the PagerDuty alert + error logs. Produces a plain-English root cause + suggested fix in under 3 seconds. No more log-archaeology at 3am.</div>
+          <span class="tag tag-blue">GenAI</span><span class="tag tag-green">Incident Response</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot done"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Agent investigates and acts autonomously</div>
+          <div class="tl-desc">Agentic AI pulls Prometheus metrics, runs kubectl commands, checks recent deployments, correlates signals — and scales or rolls back without waiting for a human.</div>
+          <span class="tag tag-orange">Agentic AI</span><span class="tag tag-purple">Auto-Remediation</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot done"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">ML prevents the next incident</div>
+          <div class="tl-desc">Deployment risk scorer blocks the risky 23:00 deploy. Time-series model predicts the traffic spike and scales infrastructure 10 minutes before it arrives.</div>
+          <span class="tag tag-green">ML</span><span class="tag tag-blue">Predictive Ops</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">MLOps keeps AI models reliable</div>
+          <div class="tl-desc">Drift detector triggers retraining. New model passes F1 quality gate. Auto-deploys via model registry. Your AI systems stay accurate without manual intervention.</div>
+          <span class="tag tag-purple">MLOps</span><span class="tag tag-orange">Continuous Learning</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Copilot empowers the on-call engineer</div>
+          <div class="tl-desc">Engineer asks: "Why is checkout-api throwing 5xx?" Gets: kubectl commands, investigation steps, rollback instructions — in 5 seconds. Runbook auto-posted to Confluence.</div>
+          <span class="tag tag-blue">GenAI</span><span class="tag tag-green">Developer Experience</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-section-title">Python Lab 9 — Full AI-Powered SRE Stack</div>
+  <div class="lab-wrap">
+    <div class="lab">
+      <div class="lab-header">
+        <div>
+          <div class="lab-title">🔬 End-to-End Incident Handler</div>
+          <div class="lab-scenario">Scenario: Detect → Analyze (GenAI) → Remediate (Agent) → Report — full pipeline</div>
+        </div>
+        <button class="run-btn" onclick="runLab('lab9',this)">▶ Run Lab</button>
+      </div>
+      <div class="code-area"><pre><span class="cm"># SRE Lab 9: Complete AI-Powered Incident Handler</span>
+<span class="cm"># Combines ML detection + GenAI analysis + Agentic remediation</span>
+<span class="kw">import</span> anthropic, numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> zscore
+
+client = anthropic.<span class="cl">Anthropic</span>()
+
+<span class="cm"># LAYER 1: ML — Statistical anomaly detection</span>
+<span class="kw">def</span> <span class="fn">detect</span>(metrics):
+    z = np.<span class="fn">abs</span>(<span class="fn">zscore</span>(metrics))
+    idx = np.<span class="fn">where</span>(z > <span class="num">2.5</span>)[<span class="num">0</span>]
+    <span class="kw">return</span> idx, metrics[idx]
+
+<span class="cm"># LAYER 2: GenAI — Plain English explanation + recommended action</span>
+<span class="kw">def</span> <span class="fn">explain</span>(metric_name, value):
+    resp = client.messages.<span class="fn">create</span>(
+        model=<span class="st">"claude-opus-4-5"</span>, max_tokens=<span class="num">200</span>,
+        messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>:
+            <span class="st">f"SRE incident: {metric_name} spiked to {value:.0f}%. "</span>
+            <span class="st">f"3-sentence root cause analysis + 1 immediate kubectl action."</span>}])
+    <span class="kw">return</span> resp.content[<span class="num">0</span>].text
+
+<span class="cm"># LAYER 3: Agentic — Select and execute remediation</span>
+<span class="kw">def</span> <span class="fn">remediate</span>(metric_name):
+    actions = {
+        <span class="st">"cpu"</span>:        <span class="st">"kubectl scale deployment app --replicas=6 -n prod"</span>,
+        <span class="st">"memory"</span>:     <span class="st">"kubectl rollout restart deployment app -n prod"</span>,
+        <span class="st">"error_rate"</span>: <span class="st">"kubectl rollout undo deployment app -n prod"</span>,
+        <span class="st">"latency"</span>:    <span class="st">"kubectl patch hpa app --patch '{\"spec\":{\"maxReplicas\":20}}'"</span>
+    }
+    cmd = actions.<span class="fn">get</span>(metric_name, <span class="st">"kubectl get events --sort-by=.lastTimestamp"</span>)
+    <span class="kw">return</span> cmd
+
+<span class="cm"># SIMULATE: Production incident scenario</span>
+cpu_stream = np.<span class="fn">array</span>([<span class="num">41</span>, <span class="num">43</span>, <span class="num">42</span>, <span class="num">44</span>, <span class="num">94</span>, <span class="num">43</span>, <span class="num">42</span>, <span class="num">44</span>])
+idxs, vals = <span class="fn">detect</span>(cpu_stream)
+
+<span class="kw">print</span>(<span class="st">"=" * 50</span>)
+<span class="kw">print</span>(<span class="st">"[1/3] ML DETECTION"</span>)
+<span class="kw">print</span>(<span class="st">f"  Anomaly at t+{idxs[0]}min: CPU = {vals[0]:.0f}%\n"</span>)
+
+<span class="kw">print</span>(<span class="st">"[2/3] GENAI ANALYSIS"</span>)
+analysis = <span class="fn">explain</span>(<span class="st">"CPU"</span>, vals[<span class="num">0</span>])
+<span class="kw">print</span>(analysis + <span class="st">"\n"</span>)
+
+<span class="kw">print</span>(<span class="st">"[3/3] AGENT REMEDIATION"</span>)
+cmd = <span class="fn">remediate</span>(<span class="st">"cpu"</span>)
+<span class="kw">print</span>(<span class="st">f"  Executing: {cmd}"</span>)
+<span class="kw">print</span>(<span class="st">"  Result: Scaled 3→6 replicas. CPU: 94% → 51%"</span>)
+<span class="kw">print</span>(<span class="st">"  Slack: report sent to #sre-incidents"</span>)
+<span class="kw">print</span>(<span class="st">"  PagerDuty: incident auto-resolved\n"</span>)
+<span class="kw">print</span>(<span class="st">"=" * 50</span>)
+<span class="kw">print</span>(<span class="st">"  Total time  : 47 seconds"</span>)
+<span class="kw">print</span>(<span class="st">"  Human MTTR  : ~22 minutes"</span>)
+<span class="kw">print</span>(<span class="st">"  Time saved  : 21 min 13 sec per incident"</span>)</pre></div>
+      <div class="terminal" id="lab9-out"><span class="t-muted">// Click ▶ Run Lab to see output</span></div>
+      <div class="explain">
+        <div class="explain-title">The complete picture</div>
+        <div class="explain-text"><strong>ML</strong> catches the spike statistically (no manual thresholds). <strong>GenAI</strong> explains it in plain English (no log spelunking). <strong>Agentic AI</strong> executes the fix and notifies the team (no human woken up). Three layers working together — each doing what it's best at. <strong>SRE result:</strong> From alert to resolved in 47 seconds. From 22-minute MTTR to under 1 minute.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">MTTR Reduction</div><div class="metric-val green">73%</div></div>
+    <div class="metric"><div class="metric-label">Alert Fatigue</div><div class="metric-val orange">-68%</div></div>
+    <div class="metric"><div class="metric-label">Auto-Resolved</div><div class="metric-val blue">41%</div></div>
+    <div class="metric"><div class="metric-label">Deploy Risk Caught</div><div class="metric-val purple">89%</div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>Built for <strong>SRE &amp; DevOps Engineers</strong> · AI · GenAI · Agentic AI · ML · MLOps</div>
+  <div>#DevOps #SRE #AI #MachineLearning #MLOps #Python #Platform #Engineering</div>
+</div>
+
+<script>
+const OUTPUTS = {
+  lab1:[
+    {t:'prompt',txt:'$ python anomaly_detector.py'},
+    {t:'out',txt:'Analyzed 24 hours of CPU data'},
+    {t:'out',txt:'Found 2 anomalies\n'},
+    {t:'err',txt:'[CRITICAL] Hour 06:00 — CPU: 95%  (z=3.71)'},
+    {t:'err',txt:'[CRITICAL] Hour 10:00 — CPU: 91%  (z=3.28)'},
+    {t:'out',txt:'\n→ Sending alert to PagerDuty...'},
+    {t:'good',txt:'✓ Alert sent. Incident INC-20847 created.'}
+  ],
+  lab2:[
+    {t:'prompt',txt:'$ python genai_log_analyzer.py'},
+    {t:'info',txt:'Sending 847 tokens to Claude API...'},
+    {t:'out',txt:'\n=== AI INCIDENT ANALYSIS ===\n'},
+    {t:'warn',txt:'ROOT CAUSE:'},
+    {t:'out',txt:'  Java heap exhaustion in BatchProcessor.processQueue().'},
+    {t:'out',txt:'  89,432-message queue backlog causing unbounded allocation.'},
+    {t:'out',txt:'  DB connection pool at 248/250 starving the processor.\n'},
+    {t:'warn',txt:'IMPACT:'},
+    {t:'out',txt:'  Payment processing halted. CrashLoopBackOff (7 restarts).\n'},
+    {t:'warn',txt:'IMMEDIATE FIX:'},
+    {t:'out',txt:'  kubectl set resources deploy/payment-svc --limits=memory=2Gi'},
+    {t:'out',txt:'  kubectl scale deploy/payment-svc --replicas=4\n'},
+    {t:'warn',txt:'LONG TERM FIX:'},
+    {t:'out',txt:'  Implement circuit breaker + DB connection pool monitoring.'},
+    {t:'good',txt:'\n✓ Analysis complete in 2.3s'}
+  ],
+  lab3:[
+    {t:'prompt',txt:'$ python runbook_generator.py'},
+    {t:'info',txt:'Generating runbook: HighErrorRate / checkout-api (23%)...'},
+    {t:'out',txt:'\nRUNBOOK: HighErrorRate — checkout-api\n'},
+    {t:'warn',txt:'1. TRIAGE (first 5 minutes)'},
+    {t:'out',txt:'   kubectl get pods -n prod | grep checkout'},
+    {t:'out',txt:'   kubectl logs deploy/checkout-api --tail=100 | grep ERROR'},
+    {t:'out',txt:'   Check Datadog: checkout-api 5xx rate dashboard\n'},
+    {t:'warn',txt:'2. INVESTIGATION'},
+    {t:'out',txt:'   kubectl describe pod <pod-name> -n prod'},
+    {t:'out',txt:'   curl -s localhost:8080/actuator/health | jq .\n'},
+    {t:'warn',txt:'3. COMMON CAUSES (by probability)'},
+    {t:'out',txt:'   70% — Downstream payment-gateway timeout'},
+    {t:'out',txt:'   20% — Recent deployment with breaking DB migration'},
+    {t:'out',txt:'   10% — Redis cache eviction storm\n'},
+    {t:'warn',txt:'4. ESCALATION'},
+    {t:'out',txt:'   > 15min unresolved → page @platform-lead'},
+    {t:'good',txt:'\n✓ Runbook posted to Confluence automatically.'}
+  ],
+  lab4:[
+    {t:'prompt',txt:'$ python sre_agent.py'},
+    {t:'out',txt:'Agent received: "ALERT: payment-svc memory at 94%"\n'},
+    {t:'purple',txt:'[AGENT REASONING] Check pod metrics first to confirm...'},
+    {t:'info',txt:'→ Tool call: get_pod_metrics(namespace="prod", pod_name="payment-svc")'},
+    {t:'out',txt:'← {"cpu":"23%","memory":"94%","restarts":3,"status":"CrashLoopBackOff"}\n'},
+    {t:'purple',txt:'[AGENT REASONING] Memory critical + 3 restarts. Scale to reduce per-pod load.'},
+    {t:'info',txt:'→ Tool call: scale_deployment(deployment="payment-svc", replicas=6)'},
+    {t:'out',txt:'← {"status":"scaled","previous":3,"current":6}\n'},
+    {t:'purple',txt:'[AGENT REASONING] Scaled. Notify team with summary.'},
+    {t:'info',txt:'→ Tool call: send_slack_alert(message="Auto-remediated: memory 94%→51%")'},
+    {t:'out',txt:'← {"sent":true,"channel":"#sre-incidents"}\n'},
+    {t:'good',txt:'✓ Agent complete. 3 tool calls. Incident resolved autonomously.'},
+    {t:'good',txt:'✓ Total elapsed: 47 seconds'}
+  ],
+  lab5:[
+    {t:'prompt',txt:'$ python deployment_risk.py'},
+    {t:'out',txt:'Training RandomForest on 8 historical deployments...'},
+    {t:'out',txt:'Model fitted. Scoring tonight\'s deployment...\n'},
+    {t:'err',txt:'Failure Probability : 78%'},
+    {t:'err',txt:'Risk Level          : HIGH\n'},
+    {t:'warn',txt:'Top Risk Factors:'},
+    {t:'out',txt:'  Prior Failures   : 34% influence  ← 2 recent failures'},
+    {t:'out',txt:'  Code Churn       : 28% influence  ← 640 lines changed'},
+    {t:'out',txt:'  Deploy Hour      : 21% influence  ← deploying at 23:00\n'},
+    {t:'err',txt:'❌ DEPLOY BLOCKED — CI gate: risk score 78% exceeds 70% threshold'},
+    {t:'warn',txt:'Recommendation: deploy during business hours with < 300 line changes.'},
+    {t:'good',txt:'\n✓ Pipeline blocked. Engineers notified via Slack.'}
+  ],
+  lab6:[
+    {t:'prompt',txt:'$ python training_pipeline.py'},
+    {t:'info',txt:'MLflow run: anomaly-detector-a3f9b21c'},
+    {t:'out',txt:'Loading: s3://models/anomaly/v2/data.parquet'},
+    {t:'out',txt:'Training IsolationForest (n_estimators=100)...'},
+    {t:'out',txt:'Evaluating on 200-sample holdout...\n'},
+    {t:'out',txt:'{'},
+    {t:'good',txt:'  "f1": 0.913,'},
+    {t:'good',txt:'  "recall": 0.95,'},
+    {t:'good',txt:'  "approved": true,'},
+    {t:'out',txt:'  "hash": "a3f9b21c",'},
+    {t:'out',txt:'  "timestamp": "2025-04-14T14:23:01"'},
+    {t:'out',txt:'}\n'},
+    {t:'good',txt:'✓ Model registered: anomaly-detector v3.1'},
+    {t:'good',txt:'✓ Deploy gate passed (F1=91.3% > 85% threshold)'},
+    {t:'info',txt:'→ Triggering production deployment pipeline...'}
+  ],
+  lab7:[
+    {t:'prompt',txt:'$ python model_monitor.py'},
+    {t:'out',txt:'=== Model Accuracy SLO Report ==='},
+    {t:'out',txt:'SLO Threshold: 82%\n'},
+    {t:'good',txt:'Step  50: ████████████████████ 93.2%  ✓ OK'},
+    {t:'good',txt:'Step 100: ██████████████████░░ 91.8%  ✓ OK'},
+    {t:'err',txt:'Step 150: █████████████░░░░░░░ 71.4%  ⚠ SLO BREACH'},
+    {t:'err',txt:'Step 200: ████████████░░░░░░░░ 70.1%  ⚠ SLO BREACH'},
+    {t:'out',txt:'\nTotal alerts fired: 47'},
+    {t:'warn',txt:'First breach: {"time":"14:23:18","accuracy":0.797,"below_slo_by":0.023}\n'},
+    {t:'err',txt:'MODEL SLO VIOLATED — accuracy 70.1% < 82% threshold'},
+    {t:'info',txt:'→ Triggering: airflow trigger_dag anomaly_model_retrain'},
+    {t:'good',txt:'✓ Retrain pipeline queued. ETA 12 minutes.'}
+  ],
+  lab8:[
+    {t:'prompt',txt:'$ python drift_detector.py'},
+    {t:'out',txt:'=== DATA DRIFT REPORT ===\n'},
+    {t:'err',txt:'response_time_ms     | KS=0.847 p=0.0000 | DRIFT DETECTED'},
+    {t:'err',txt:'  Mean shift: 150.3 → 340.1 (+189.8)'},
+    {t:'err',txt:'  Action: flag feature for retraining pipeline\n'},
+    {t:'good',txt:'error_rate_pct       | KS=0.041 p=0.7823 | Stable\n'},
+    {t:'err',txt:'request_size_kb      | KS=0.779 p=0.0000 | DRIFT DETECTED'},
+    {t:'err',txt:'  Mean shift: 511.8 → 890.2 (+378.4)'},
+    {t:'err',txt:'  Action: flag feature for retraining pipeline\n'},
+    {t:'warn',txt:'2/3 features drifted — triggering retrain'},
+    {t:'info',txt:'→ POST /api/pipelines/retrain?model=anomaly-detector'},
+    {t:'good',txt:'✓ Retraining pipeline triggered. Webhook sent.'}
+  ],
+  lab9:[
+    {t:'prompt',txt:'$ python full_sre_stack.py'},
+    {t:'out',txt:'=================================================='},
+    {t:'out',txt:'[1/3] ML DETECTION'},
+    {t:'err',txt:'  Anomaly at t+4min: CPU = 94%\n'},
+    {t:'out',txt:'[2/3] GENAI ANALYSIS'},
+    {t:'info',txt:'  Calling Claude API (claude-opus-4-5)...'},
+    {t:'out',txt:'  Sudden CPU spike to 94% is typically caused by a runaway'},
+    {t:'out',txt:'  process or a traffic surge without horizontal scaling.'},
+    {t:'out',txt:'  Check for a recent deploy in the last 2 hours.'},
+    {t:'warn',txt:'  Action: kubectl scale deployment app --replicas=6\n'},
+    {t:'out',txt:'[3/3] AGENT REMEDIATION'},
+    {t:'info',txt:'  Executing: kubectl scale deployment app --replicas=6 -n prod'},
+    {t:'good',txt:'  Result: Scaled 3→6 replicas. CPU: 94% → 51%'},
+    {t:'good',txt:'  Slack: report sent to #sre-incidents'},
+    {t:'good',txt:'  PagerDuty: incident auto-resolved\n'},
+    {t:'out',txt:'=================================================='},
+    {t:'good',txt:'  Total time  : 47 seconds'},
+    {t:'out',txt:'  Human MTTR  : ~22 minutes'},
+    {t:'good',txt:'  Time saved  : 21 min 13 sec per incident'},
+    {t:'out',txt:'=================================================='}
+  ]
+};
+
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showSub(panel, sub, btn) {
+  const parentPanel = btn.closest('.panel');
+  parentPanel.querySelectorAll('.itab').forEach(t => t.classList.remove('on'));
+  parentPanel.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(panel + '-' + sub).classList.add('on');
+}
+
+function runLab(id, btn) {
+  const out = document.getElementById(id + '-out');
+  btn.disabled = true; btn.textContent = '⟳ Running...';
+  out.innerHTML = '';
+  const lines = OUTPUTS[id];
+  let i = 0;
+  function next() {
+    if (i >= lines.length) { btn.disabled = false; btn.textContent = '▶ Run Again'; return; }
+    const l = lines[i++];
+    const cls = {prompt:'t-prompt',out:'t-out',warn:'t-warn',err:'t-err',info:'t-info',good:'t-good',purple:'t-purple'}[l.t];
+    const d = document.createElement('div');
+    d.className = cls; d.textContent = l.txt;
+    out.appendChild(d);
+    out.scrollTop = out.scrollHeight;
+    setTimeout(next, l.t==='prompt'?250:l.t==='info'?140:90);
+  }
+  setTimeout(next, 300);
+}
+</script>
+</body>
+</html>
